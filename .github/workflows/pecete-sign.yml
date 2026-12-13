@@ -27,7 +27,7 @@ jobs:
       INPUT_TAG: ${{ inputs.tag }}
       REL_TAG: ${{ github.event.release.tag_name }}
     steps:
-      - uses: actions/checkout@v5
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
         with: { fetch-depth: 0 }
 
       - name: Stabilește versiunea
@@ -65,7 +65,7 @@ jobs:
 
       - name: Pregătește Java (imaginea ubuntu-26.04 nu mai include JDK)
         if: ${{ env.HAS_APK == '1' }}
-        uses: actions/setup-java@v5
+        uses: actions/setup-java@b6effb05e454b25005698d916606bdc6ffcbf961 # v5
         with: { distribution: temurin, java-version: '21' }
 
       - name: Semnează APK cu keystore-ul tău
@@ -117,7 +117,7 @@ jobs:
             [ -f "$f" ] && cosign sign-blob --yes --bundle "$f.sigstore.json" "$f"
           done
 
-      - uses: actions/attest-build-provenance@v3
+      - uses: actions/attest-build-provenance@977bb373ede98d70efdf65b84cb5f73e068dcc2a # v3
         with:
           subject-path: 'dist/*'
 
@@ -127,7 +127,7 @@ jobs:
 
       - name: Păstrează rezultatul (fără versiune publicată)
         if: ${{ env.HAS_RELEASE == '' }}
-        uses: actions/upload-artifact@v5
+        uses: actions/upload-artifact@330a01c490aca151604b8cf639adc76d48f6c5d4 # v5
         with:
           name: pecete-semnat
           path: dist/*
