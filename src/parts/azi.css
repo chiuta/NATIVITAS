@@ -1,0 +1,22 @@
+#azi-root .card{position:relative}
+.az-date{font-size:1.25em;color:var(--gold);margin:0;text-transform:capitalize}
+.az-aff{font-style:italic;margin:8px 0;font-size:1.08em}
+.az-xm{color:var(--mut);margin:6px 0 10px}
+.az-sef{border-left:4px solid var(--c,var(--gold));padding-left:12px}
+.az-chip{display:inline-block;padding:2px 12px;border-radius:999px;background:var(--c);color:#111;font-weight:700;font-size:13px}
+.az-steps{list-style:none;margin:8px 0;padding:0}
+.az-steps li{display:flex;align-items:center;gap:8px;padding:4px 0;flex-wrap:wrap}
+.az-steps label{display:flex;align-items:center;gap:10px;margin:0;color:var(--ink);font-size:1em;min-height:44px;flex:1 1 180px;cursor:pointer}
+.az-steps input{width:24px;height:24px;accent-color:var(--gold);flex:0 0 auto}
+.az-steps .done span.tx{text-decoration:line-through;opacity:.75}
+.az-ring{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.az-ring svg{flex:0 0 auto}
+.az-ring .bg{stroke:var(--line)}.az-ring .fg{stroke:var(--gold);transition:stroke-dashoffset .6s}
+.az-lit{color:var(--gold);font-weight:700}
+.az-bulbs{display:grid;grid-template-columns:repeat(14,1fr);gap:3px;margin:8px 0;max-width:520px}
+.az-bulb{text-align:center;font-size:10px;color:var(--mut);min-width:0}
+.az-bulb i{display:block;width:100%;aspect-ratio:1;border-radius:50%;border:2px solid var(--line);background:transparent;margin-bottom:2px}
+.az-bulb.on i{background:var(--gold);border-color:var(--gold);box-shadow:0 0 10px var(--gold)}
+.az-bulb.now i{outline:2px dotted var(--mut);outline-offset:2px}
+body.no-motion .az-ring .fg{transition:none}
+@media(pointer:coarse){.az-steps input{width:28px;height:28px}}

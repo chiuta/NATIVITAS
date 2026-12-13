@@ -1,0 +1,35 @@
+<section class="tab" id="tab-calatorie" hidden>
+<h2 class="t" id="jr-ht" tabindex="-1">🌌 Călătorie</h2>
+<div id="jr-home">
+ <div class="card"><h3>Înainte de călătorie: construiește o scenă în Nisip</h3><p class="mut small">O imagine făcută cu mâna ta îți poate da un punct de plecare pentru vizualizare.</p><button class="btn pri" id="jr-sand" type="button">Deschide Nisipul</button></div>
+ <div class="disc">Aceste călătorii sunt exerciții de imaginație, nu terapie și nu tratament medical. Poți opri oricând. Nu le face în timp ce conduci sau folosești utilaje. Dacă amintirile sau emoțiile devin copleșitoare, oprește-te și vorbește cu un specialist sau cu o persoană de încredere.</div>
+ <div id="jr-cards"></div>
+ <div class="card" id="jr-breath"><h3>Respirație</h3>
+  <div class="row"><label for="jr-bsel" style="margin:0">Tipar</label><select id="jr-bsel" style="width:auto"><option value="box">Pătrat 4-4-4-4</option><option value="46" selected>4-6</option><option value="478">4-7-8</option></select><button class="btn pri" id="jr-bgo" type="button">Începe</button></div>
+  <div class="jr-bwrap"><div class="jr-bc" id="jr-bc"><span id="jr-bl">Pregătit</span></div></div>
+  <p class="small mut" style="text-align:center">Runde: <b id="jr-bn">0</b></p></div>
+</div>
+<div id="jr-setup" hidden></div>
+<div id="jr-run" hidden>
+ <div class="jr-top"><h3 id="jr-rh" tabindex="-1"></h3><span class="chip" id="jr-ph"></span><span class="small mut" id="jr-cnt"></span></div>
+ <div class="jr-bar" id="jr-barw"><i id="jr-fill"></i></div>
+ <div class="jr-main">
+  <div class="jr-scene"><canvas id="jr-cv" width="300" height="340" role="img" aria-label="Scenă animată"></canvas></div>
+  <div class="jr-stage"><p class="jr-text" id="jr-text" aria-live="polite" aria-atomic="true"></p></div>
+ </div>
+ <div class="row jr-ctl"><button class="btn" id="jr-back" type="button">Înapoi</button><button class="btn pri" id="jr-pause" type="button">Pauză</button><button class="btn" id="jr-next" type="button">Înainte</button><button class="btn" id="jr-end" type="button">Încheie</button></div>
+ <p class="small mut" style="text-align:center">Spațiu: pauză · ← → : pași · Esc: încheie (două atingeri)</p>
+ <button class="btn jr-safe" id="jr-safe" type="button">🛟 Pauză sigură</button>
+ <div id="jr-safeov" role="dialog" aria-modal="true" aria-labelledby="jr-sh" hidden>
+  <div class="jr-safebox"><h3 id="jr-sh" tabindex="-1">Pauză sigură</h3>
+   <p>Totul s-a oprit. Nu e nicio grabă și nu ai nimic de dovedit. Fă doar atât, în ritmul tău:</p>
+   <ol class="jr-gr"><li>Privește în jur și numește în gând <b>5 lucruri</b> pe care le vezi.</li><li>Ascultă și găsește <b>4 sunete</b>, apropiate sau îndepărtate.</li><li>Atinge <b>3 lucruri</b>: haina, masa, propriile mâini. Simte textura.</li><li>Observă <b>2 mirosuri</b>, sau amintește-ți două mirosuri plăcute.</li><li>Respiră lent o dată și numește <b>1 lucru bun</b> din clipa aceasta.</li></ol>
+   <p>Apasă tălpile pe podea. Ești aici, acum, în siguranță. Dacă te simți rău sau în pericol, oprește exercițiul și cheamă o persoană de încredere sau serviciile de urgență (112).</p>
+   <div class="row"><button class="btn pri" id="jr-sback" type="button">Revino</button><button class="btn" id="jr-sclose" type="button">Închide sesiunea</button></div></div>
+ </div>
+</div>
+<div id="jr-ref" hidden class="card"><h3 id="jr-rt" tabindex="-1">Reflecție</h3><p class="mut small">Răspunde doar la ce vrei. Nu există răspunsuri greșite.</p>
+ <div id="jr-prompts"></div>
+ <label for="jr-rta">Altceva (opțional)</label><textarea id="jr-rta" placeholder="Reflecția ta…"></textarea>
+ <div class="row" style="margin-top:8px"><button class="btn pri" id="jr-save" type="button">Salvează în jurnal</button><button class="btn" id="jr-sandgo" type="button">Salvează și deschide Nisipul</button><button class="btn" id="jr-done" type="button">Închide fără salvare</button></div></div>
+</section>

@@ -1,0 +1,131 @@
+<section class="tab" id="tab-harta" hidden>
+<h2 class="t" id="h-titlu">Harta Vizualizării Creative</h2>
+<p class="mut small">Harta ta de lectură și practică, desenată pe hârtie și mutată aici. Atinge un nod ca să afli despre el și să sari la exercițiul potrivit.</p>
+<div class="disc">Referințele de pe hartă sunt harta personală de lectură a autorului aplicației, nu recomandări sau garanții. Uneltele de mai jos sunt exerciții de reflecție, nu terapie și nu înlocuiesc sfatul medical sau psihologic.</div>
+
+<div class="card" id="h-map">
+ <div class="row" style="justify-content:space-between">
+  <div class="row" role="group" aria-label="Mod de afișare">
+   <button class="btn" id="h-v-map" type="button" aria-pressed="false">🧭 Hartă</button>
+   <button class="btn" id="h-v-list" type="button" aria-pressed="false">☰ Listă</button>
+   <button class="btn" id="h-tour" type="button">🚶 Parcurge ghidat</button>
+  </div>
+  <div class="row" id="h-zoom" role="group" aria-label="Zoom hartă">
+   <button class="btn" id="h-zm" type="button" aria-label="Micșorează">−</button>
+   <button class="btn" id="h-z0" type="button" aria-label="Încadrează harta în ecran">100%</button>
+   <button class="btn" id="h-zp" type="button" aria-label="Mărește">+</button>
+  </div>
+ </div>
+ <div class="row" style="margin-top:8px">
+  <label for="h-q" style="margin:0">Căutare</label>
+  <input type="search" id="h-q" placeholder="ex.: respirație, umbră, Kybalion" autocomplete="off" style="flex:1 1 200px;width:auto;padding:9px 10px;border-radius:10px;border:1px solid var(--line);background:rgba(0,0,0,.35);color:var(--ink);font:inherit">
+  <span class="chip" id="h-qn" aria-live="polite"></span>
+ </div>
+ <div class="row small mut" style="margin-top:6px"><span id="h-prog" aria-live="polite"></span><span>· Trage cu degetul pentru a muta harta, ciupește sau folosește + / − pentru zoom.</span></div>
+ <div id="h-svgwrap" tabindex="0" aria-label="Harta Vizualizării Creative. Trage pentru a muta, ciupește pentru zoom."></div>
+ <div id="h-tourbox" class="disc" hidden aria-live="polite">
+  <div class="chip" id="h-tour-n"></div>
+  <p id="h-tour-t" style="margin:6px 0;color:var(--ink)"></p>
+  <div class="row"><button class="btn" id="h-tour-p" type="button">‹ Înapoi</button><button class="btn pri" id="h-tour-x" type="button">Următorul ›</button><button class="btn" id="h-tour-d" type="button">Detalii</button><button class="btn" id="h-tour-s" type="button">Oprește parcursul</button></div>
+ </div>
+ <nav id="h-list" aria-label="Harta ca listă" hidden></nav>
+</div>
+
+<aside id="h-detail" class="card" role="dialog" aria-label="Detalii nod" aria-live="polite" hidden></aside>
+
+<div class="card" id="nn">
+ <h2 id="nn-t">Nodul Nord (Nodul Lunar)</h2>
+ <p class="mut small">Calculează poziția Nodului Nord lunar la data nașterii (formule Meeus, <i>Astronomical Algorithms</i>, cap. 47). Totul rămâne în acest dispozitiv.</p>
+ <div class="grid2">
+  <div>
+   <label for="nn-d">Data nașterii</label><input type="date" id="nn-d" min="1900-01-01" max="2100-12-31">
+   <label for="nn-h">Ora nașterii (opțional; fără oră se folosește amiaza)</label><input type="time" id="nn-h">
+   <label for="nn-z">Fusul orar (opțional)</label>
+   <select id="nn-z"><option value="ro" selected>Europa/București (ora de vară din 1979, aproximativ)</option><option value="eu0">Europa/Londra</option><option value="eu1">Europa/Paris, Berlin, Viena</option><option value="eu2">Europa/Atena, Kiev, Helsinki</option><option value="ny">America/New York (aproximativ)</option><option value="utc">UTC</option></select>
+   <div class="row" role="group" aria-label="Tipul nodului" style="margin-top:10px"><button class="btn" id="nn-m-t" type="button" aria-pressed="true">Nod adevărat</button><button class="btn" id="nn-m-m" type="button" aria-pressed="false">Nod mediu</button></div>
+   <div class="row" style="margin-top:10px"><button class="btn pri" id="nn-go" type="button">Calculează</button><button class="btn" id="nn-sv" type="button">📓 Salvează în jurnal</button></div>
+  </div>
+  <div id="nn-out" aria-live="polite"><p class="mut">Alege o dată pentru a vedea rezultatul.</p></div>
+ </div>
+ <div id="nn-ch"></div>
+ <p class="small mut" id="nn-note"></p>
+ <p class="small mut">Textele sunt tradiție astrologică și prompturi de reflecție, nu fapte sau predicții. Ora de vară și fusurile sunt aproximative.</p>
+ <details id="nn-tab"><summary>Tabelul tău și cât de bine se potrivește cu calculul</summary><div id="nn-table"></div></details>
+</div>
+
+<div class="card" id="h-shadow">
+ <h2 id="h-shadow-t">Shadow Work: lucrul cu umbra</h2>
+ <p class="mut small">Prompturi blânde. Ce ne irită sau ne fascinează la alții spune uneori ceva despre noi. Răspunde cât simți, fără grabă și fără judecată.</p>
+ <div class="row" style="justify-content:space-between"><span class="chip" id="sh-n"></span><div class="row"><button class="btn" id="sh-p" type="button">‹ Înapoi</button><button class="btn" id="sh-x" type="button">Următorul ›</button></div></div>
+ <p id="sh-q" style="font-size:19px;margin:10px 0"></p>
+ <label for="sh-a">Răspunsul tău</label><textarea id="sh-a"></textarea>
+ <p style="margin:12px 0 0"><strong>Proiecție → dar.</strong> <span class="mut small">Ce calitate sau nevoie din tine recunoști în ce ai scris mai sus? Cum ai putea s-o folosești într-un mod sănătos?</span></p>
+ <label for="sh-b">Darul din spatele proiecției</label><textarea id="sh-b"></textarea>
+ <div class="row" style="margin-top:8px"><button class="btn pri" id="sh-sv" type="button">📓 Salvează în jurnal</button></div>
+</div>
+
+<div class="card" id="h-vision">
+ <h2 id="h-vision-t">Vision Board</h2>
+ <p class="mut small">Șase casete: un cuvânt sau un emoji și o legendă scurtă. Atinge pătratul colorat pentru a schimba culoarea.</p>
+ <div id="vb-grid"></div>
+ <div class="row" style="margin-top:10px"><button class="btn" id="vb-cp" type="button">Copiază ca text</button><button class="btn pri" id="vb-sv" type="button">📓 Trimite în jurnal</button></div>
+</div>
+
+<div class="card" id="h-mesaje">
+ <h2 id="h-mesaje-t">Mesaje și afirmații</h2>
+ <p class="mut small">Browserul din această aplicație nu poate înregistra sunet aici, așa că sinteza vocală citește cu glas tare mesajele scrise de tine.</p>
+ <div class="row"><input type="text" id="ms-in" placeholder="Scrie un mesaj nou" aria-label="Mesaj nou" style="flex:1 1 220px;width:auto"><button class="btn pri" id="ms-add" type="button">Adaugă</button></div>
+ <ul id="ms-list" style="list-style:none;padding:0;margin:10px 0"></ul>
+ <div class="row"><button class="btn" id="ms-all" type="button">🔊 Ascultă toate</button><button class="btn" id="ms-stop" type="button">⏹ Oprește</button><button class="btn" id="ms-mir" type="button" aria-pressed="false">🪞 Mesaj în oglindă</button></div>
+ <div id="ms-mirror" hidden>
+  <div id="ms-note" aria-live="polite"></div>
+  <div class="row" style="justify-content:center;margin-top:8px"><button class="btn" id="ms-mp" type="button">‹</button><button class="btn" id="ms-ml" type="button">🔊 Ascultă</button><button class="btn" id="ms-ma" type="button" aria-pressed="false">Auto</button><button class="btn" id="ms-mn" type="button">›</button></div>
+ </div>
+</div>
+
+<div class="card" id="h-agenda">
+ <h2 id="h-agenda-t">Agenda zilnică: Notează și Acționează</h2>
+ <div class="row" style="justify-content:space-between"><button class="btn" id="ag-p" type="button" aria-label="Ziua anterioară">‹ Ieri</button><input type="date" id="ag-d" aria-label="Ziua" style="width:auto"><button class="btn" id="ag-n" type="button" aria-label="Ziua următoare">Mâine ›</button></div>
+ <label for="ag-i">Intenția zilei</label><input type="text" id="ag-i">
+ <label>Trei vizualizări</label>
+ <input type="text" class="ag-v" aria-label="Vizualizarea 1"><input type="text" class="ag-v" aria-label="Vizualizarea 2" style="margin-top:6px"><input type="text" class="ag-v" aria-label="Vizualizarea 3" style="margin-top:6px">
+ <label>Trei acțiuni</label>
+ <div id="ag-acts"></div>
+ <label for="ag-g">Recunoștință (o linie)</label><input type="text" id="ag-g">
+ <label for="ag-e">Seara: ce a mers bine</label><textarea id="ag-e" style="min-height:70px"></textarea>
+ <div class="row" style="margin-top:8px"><button class="btn pri" id="ag-sv" type="button">📓 Salvează în jurnal</button></div>
+</div>
+
+<div class="card" id="h-prezenta">
+ <h2 id="h-prezenta-t">Prezența: 3 minute</h2>
+ <p class="mut small">Stai confortabil. Observă respirația și senzațiile; când mintea pleacă, o readuci blând. La final se aude un clopoțel.</p>
+ <div style="text-align:center">
+  <svg id="pz-svg" viewBox="0 0 160 160" width="160" height="160" role="img" aria-label="Cronometru de 3 minute"><circle cx="80" cy="80" r="70" fill="none" stroke="rgba(255,255,255,.12)" stroke-width="8"/><circle id="pz-arc" cx="80" cy="80" r="70" fill="none" stroke="#e8c15a" stroke-width="8" stroke-linecap="round" transform="rotate(-90 80 80)"/><text id="pz-t" x="80" y="88" text-anchor="middle" fill="#f3ecd8" font-size="26">3:00</text></svg>
+  <div class="row" style="justify-content:center"><button class="btn pri" id="pz-go" type="button">Începe</button><button class="btn" id="pz-rs" type="button">Resetează</button></div>
+ </div>
+ <h3 id="h-wuwei" style="margin-top:16px">Wu Wei: cum procedez fără efort</h3>
+ <p class="small mut">Wu Wei (taoism) înseamnă acțiune fără forțare: faci ce e potrivit momentului, fără încordare inutilă.</p>
+ <ol id="ww-l"><li>Alege un lucru mic de făcut azi și lasă deoparte restul listei.</li><li>Observă unde forțezi: maxilar, umeri, respirație. Relaxează cu 10%.</li><li>Fă primul pas în ritmul în care corpul îl poate face, fără grabă.</li><li>Dacă simți rezistență, oprește-te, respiră de trei ori și întreabă-te: ce e cel mai simplu pas următor?</li></ol>
+</div>
+
+<div class="card" id="h-roata">
+ <h2 id="h-roata-t">Roata prezenței: 5 minute</h2>
+ <p class="mut small">Cinci pași de câte un minut: respirație, scanarea corpului, intenția zilei, ancorare, încheiere. Nu este terapie; dacă ceva devine prea intens, oprește-te și deschide ochii.</p>
+ <div style="text-align:center">
+  <svg id="rp-svg" viewBox="0 0 220 220" width="220" height="220" role="img" aria-label="Roata prezenței, cinci sectoare"></svg>
+  <p id="rp-txt" style="min-height:3.2em;margin:6px 0" aria-live="polite">Apasă „Începe”.</p>
+  <p class="small mut" id="rp-int"></p>
+  <div class="row" style="justify-content:center"><button class="btn pri" id="rp-go" type="button">Începe</button><button class="btn" id="rp-rs" type="button">Resetează</button><label style="display:inline;margin:0"><input type="checkbox" id="rp-sp"> Citește cu voce tare</label></div>
+ </div>
+ <label for="rp-n">Ce am observat (opțional)</label><textarea id="rp-n" style="min-height:60px"></textarea>
+ <div class="row" style="margin-top:8px"><button class="btn pri" id="rp-sv" type="button">📓 Salvează în jurnal</button></div>
+</div>
+
+<div class="card" id="h-postura">
+ <h2 id="h-postura-t">Pauză de postură (60 de secunde)</h2>
+ <p class="mut small">Șase pași scurți, inspirați de ideile lui Alexander și Feldenkrais despre atenția la corp. Nu predă aceste metode.</p>
+ <div class="row"><button class="btn pri" id="po-go" type="button">Începe</button><button class="btn" id="po-st" type="button">Oprește</button><label style="display:inline;margin:0"><input type="checkbox" id="po-sp"> Citește cu voce tare</label></div>
+ <div id="po-bar" style="height:6px;background:rgba(255,255,255,.12);border-radius:4px;margin:10px 0"><div id="po-fill" style="height:100%;width:0;background:var(--gold);border-radius:4px"></div></div>
+ <ol id="po-l"></ol>
+</div>
+</section>
