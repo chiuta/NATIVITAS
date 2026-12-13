@@ -1,0 +1,31 @@
+#tab-nisip canvas#sd-cv{width:100%;height:auto;display:block;touch-action:none;border-radius:12px;border:3px solid #6b4f26;background:#d8bf8a;cursor:crosshair;margin:8px 0;-webkit-user-select:none;user-select:none}
+#tab-nisip .sd-set{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px 12px;margin-top:6px}
+@media(min-width:700px){#tab-nisip .sd-set{grid-template-columns:repeat(4,minmax(0,1fr))}}
+#tab-nisip .sd-set label{display:flex;gap:6px;align-items:center}
+#tab-nisip .sd-sub{border:1px dashed var(--line);border-radius:10px;padding:8px 10px;margin-top:8px}
+#tab-nisip .sd-vgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}
+@media(min-width:700px){#tab-nisip .sd-vgrid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+#tab-nisip .sd-pal{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+#tab-nisip .sd-pal button{width:46px;height:46px;font-size:26px;line-height:1;border-radius:10px;border:1px solid var(--line);background:var(--card);cursor:pointer;padding:0}
+#tab-nisip .sd-pal button[aria-pressed=true]{background:var(--gold);box-shadow:0 0 0 2px var(--ink)}
+#tab-nisip #sd-modes .btn{flex:1 1 auto;text-align:center}
+#tab-nisip #sd-dirs .btn{min-width:40px;text-align:center}
+#tab-nisip [hidden]{display:none!important}
+#tab-nisip .sd-tools{display:flex;gap:6px;overflow-x:auto;padding-bottom:4px;scrollbar-width:thin}
+#tab-nisip .sd-tools .btn{flex:0 0 auto;white-space:nowrap;padding:8px 11px;min-height:40px}
+#tab-nisip .sd-tools .btn[data-tool][aria-pressed=true]{background:var(--gold);color:#241a00;font-weight:700;box-shadow:0 0 0 2px var(--ink)}
+#tab-nisip .sd-tools .btn:disabled{opacity:.4;cursor:default}
+#tab-nisip .sd-pal button{display:flex;align-items:center;justify-content:center}
+#tab-nisip .sd-pal canvas{width:36px;height:36px;pointer-events:none}
+#tab-nisip #sd-themes .btn{flex:1 1 auto;text-align:center}
+#tab-nisip .sd-set label input[type=checkbox]{width:18px;height:18px;accent-color:var(--gold)}
+@media(max-width:560px){#tab-nisip .card{padding:10px}#tab-nisip #sd-modes .btn{padding:8px 6px;font-size:13px}#tab-nisip .sd-tools .btn{font-size:13px;padding:8px 9px}}
+
+#tab-nisip #sd-modes .btn small{display:block;font-size:11px;opacity:.85;font-weight:400}
+#tab-nisip .sd-cvw{padding:0 24px}
+@media(min-width:700px){#tab-nisip .sd-cvw{padding:0}}
+#tab-nisip canvas#sd-cv.scroll{touch-action:pan-y}
+#tab-nisip input.sd-rg{height:44px;margin:0;cursor:pointer}
+#tab-nisip #sd-sym{min-height:44px}
+#tab-nisip .sd-set label input[type=checkbox]{width:24px;height:24px}
+#tab-nisip .sd-tools .btn{min-height:44px;overflow:visible;text-overflow:clip}

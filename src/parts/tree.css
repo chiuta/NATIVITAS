@@ -1,0 +1,45 @@
+#tab-arbore #tWrap{position:relative}
+#tab-arbore svg{width:100%;height:auto;max-height:86vh;display:block;touch-action:pan-y;border-radius:10px;overflow:hidden;cursor:grab;user-select:none;-webkit-user-select:none}
+#tab-arbore svg.zoomed{touch-action:none}
+#tab-arbore svg.drag{cursor:grabbing}
+#tab-arbore #tZoom{position:absolute;right:6px;top:6px;gap:4px}
+#tab-arbore #tZoom .btn{padding:2px 10px;font-size:18px;background:var(--card);color:var(--ink)}
+#tab-arbore #tTip{position:absolute;z-index:3;max-width:230px;padding:6px 10px;border-radius:10px;background:var(--box,#10163a);color:var(--ink);border:1px solid var(--gold);font-size:13px;line-height:1.35;pointer-events:none}
+#tab-arbore #tTip[hidden]{display:none}
+#tab-arbore #tDays{text-align:center;padding:2px 6px}
+#tab-arbore .sef{cursor:pointer;transition:opacity .5s}
+#tab-arbore .sef.dim{opacity:.28}
+#tab-arbore .sef.pd{opacity:.25}
+#tab-arbore .sef.dim .main{filter:none}
+#tab-arbore .sef .main{filter:url(#gl)}
+#tab-arbore .sef.sel .ring{stroke:#fff;stroke-width:3;opacity:1}
+#tab-arbore .sef.brea .ring{animation:brea 4s ease-in-out infinite}
+@keyframes brea{50%{opacity:.25;stroke-width:6}}
+#tab-arbore .sef .ring{fill:none;stroke:#fff;opacity:0;stroke-width:2}
+#tab-arbore .sef:hover .ring,#tab-arbore .sef:focus .ring{opacity:.8}
+#tab-arbore .sef:focus{outline:none}
+#tab-arbore .sef text{pointer-events:none;text-anchor:middle}
+#tab-arbore .he{fill:#fff;font-family:"Noto Sans Hebrew","Arial Hebrew","Segoe UI",Arial,sans-serif;font-weight:700;paint-order:stroke;stroke:rgba(0,0,0,.6);stroke-width:3px;stroke-linejoin:round}
+#tab-arbore .lb{font-size:22px;fill:#fff7dc;font-family:Georgia,serif;font-weight:600;paint-order:stroke;stroke:#05081a;stroke-width:5px;stroke-linejoin:round}
+#tab-arbore .pulse{fill:none;stroke:#fff;stroke-width:4;opacity:0;transform-box:fill-box;transform-origin:center;pointer-events:none}
+#tab-arbore .pulse.go{animation:pulse .9s ease-out}
+@keyframes pulse{from{opacity:.9;transform:scale(1)}to{opacity:0;transform:scale(2.3)}}
+#tab-arbore .flow{stroke-dasharray:2 14;animation:flow 3s linear infinite}
+#tab-arbore #L-pingala .flow{animation-duration:4.2s}
+@keyframes flow{to{stroke-dashoffset:-160}}
+#tab-arbore .tw{animation:tw 2.4s ease-in-out infinite}
+@keyframes tw{50%{opacity:.25}}
+#tab-arbore .halo{animation:halo 3s ease-in-out infinite}
+@keyframes halo{50%{opacity:.45}}
+#tab-arbore .hl{animation:hl .6s ease-in-out 5}
+@keyframes hl{50%{opacity:.2}}
+#tab-arbore .cpath{stroke:#fff3b0;stroke-opacity:.3;stroke-width:2.2;stroke-linecap:round;transition:stroke-opacity .3s}
+#tab-arbore .cpath.on{stroke-opacity:.9;stroke-width:3.6}
+#tab-arbore .band{transition:opacity .4s}
+#tab-arbore #tLegend button{display:block;width:100%;text-align:left;margin:4px 0;padding:8px 10px;border-radius:10px;border:1px solid var(--line);background:rgba(255,255,255,.04);color:var(--ink);font:inherit;font-size:14px;cursor:pointer}
+#tab-arbore #tLegend b{color:var(--gold)}
+#tab-arbore .kv{margin:6px 0}#tab-arbore .kv b{color:var(--gold)}
+#tab-arbore .xm{border-left:3px solid #ff6b6b;padding:4px 10px;background:rgba(200,50,60,.1);border-radius:0 10px 10px 0;margin:8px 0}
+#tab-arbore .xm b{color:#ff9a9a}
+#tab-arbore .row>label.row input[type=checkbox]{width:22px;height:22px;accent-color:var(--gold)}
+@media(pointer:coarse){#tab-arbore label.row{min-height:44px;gap:8px}#tab-arbore label.row input[type=checkbox]{width:28px;height:28px}#tab-arbore #tZoom .btn{min-width:44px;min-height:44px}#tab-arbore #tPillar{min-height:44px}#tab-arbore #tLegend button{min-height:44px}}

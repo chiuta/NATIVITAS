@@ -1,0 +1,34 @@
+#tab-calatorie .jr-bwrap{display:flex;justify-content:center;padding:14px 0}
+#tab-calatorie .jr-bc{width:120px;height:120px;border-radius:50%;display:flex;align-items:center;justify-content:center;text-align:center;font-size:14px;color:#241a00;background:radial-gradient(circle,#fff3c4,var(--gold));box-shadow:0 0 30px rgba(232,193,90,.5);transform:scale(.6);transition:transform 4s ease-in-out}
+#tab-calatorie .jr-top{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-top:6px}
+#tab-calatorie .jr-top h3{margin:0;color:var(--gold);font-size:17px;flex:1 1 auto}
+#tab-calatorie .jr-bar{height:6px;background:rgba(255,255,255,.1);border-radius:99px;overflow:hidden;margin:6px 0 10px}
+#tab-calatorie .jr-bar i{display:block;height:100%;width:0;background:var(--gold);transition:width .4s}
+#tab-calatorie .jr-main{display:grid;grid-template-columns:1fr;gap:10px;align-items:center}
+@media(min-width:860px){#tab-calatorie .jr-main{grid-template-columns:minmax(300px,420px) 1fr;gap:28px}}
+#tab-calatorie .jr-scene{display:flex;justify-content:center}
+#tab-calatorie #jr-cv{width:100%;max-width:340px;height:auto;border-radius:var(--r);background:radial-gradient(ellipse at 50% 30%,rgba(40,50,130,.35),rgba(0,0,0,.25))}
+#tab-calatorie .jr-stage{min-width:0;text-align:center}
+#tab-calatorie .jr-text{font-size:clamp(18px,4.6vw,24px);line-height:1.6;margin:8px 4px;min-height:5em}
+#tab-calatorie .jr-ctl{justify-content:center;margin-top:8px}
+#tab-calatorie #jr-run{padding-bottom:70px}
+#tab-calatorie .jr-set label.jr-ck{display:flex;gap:8px;align-items:center;color:var(--ink);font-size:15px}
+#tab-calatorie .jr-set input[type=checkbox],#tab-calatorie .jr-set input[type=radio]{width:20px;height:20px;accent-color:var(--gold);flex:0 0 auto}
+#tab-calatorie .jr-set fieldset{border:1px solid var(--line);border-radius:10px;margin:8px 0;padding:6px 10px}
+#tab-calatorie .jr-set legend{color:var(--mut);font-size:13px;padding:0 6px}
+#tab-calatorie .jr-set .jr-sub{margin:10px 0 2px;color:var(--gold);font-size:15px}
+#tab-calatorie .jr-hist{font-size:12px;color:var(--mut);margin:0 0 8px}
+#tab-calatorie .jr-qn{margin:8px 0 2px;color:var(--ink);font-size:15px}
+#tab-calatorie .jr-safe{position:sticky;bottom:12px;display:block;margin:10px 0 0 auto;z-index:20;background:#7a1f28;border-color:#e07b84;color:#fff;font-weight:700;box-shadow:0 2px 14px rgba(0,0,0,.5)}
+#tab-calatorie .jr-safe:hover{background:#98303a}
+#jr-safeov{position:fixed;inset:0;z-index:55;background:rgba(7,11,29,.97);display:flex;align-items:center;justify-content:center;padding:14px;overflow:auto}
+#jr-safeov[hidden]{display:none}
+.jr-safebox{max-width:560px;width:100%;border:1px solid var(--gold);border-radius:var(--r);padding:16px;background:#10163a;max-height:96vh;overflow:auto}
+.jr-safebox h3{margin:0 0 6px;color:var(--gold)}
+.jr-gr{padding-left:22px;line-height:1.7}
+#tab-calatorie #jr-run.night{filter:brightness(.8)}
+#tab-calatorie .btn,#tab-calatorie #jr-bgo{min-height:44px;min-width:44px}
+#tab-calatorie select,#tab-calatorie #jr-bsel{min-height:44px}
+#tab-calatorie .jr-set input[type=checkbox],#tab-calatorie .jr-set input[type=radio]{width:24px;height:24px}
+#tab-calatorie .jr-set input[type=range]{height:44px}
+#tab-calatorie .jr-set label.jr-ck{min-height:44px}

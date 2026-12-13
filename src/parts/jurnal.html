@@ -1,0 +1,58 @@
+<section class="tab" id="tab-jurnal" hidden>
+<h2 class="t">📓 Jurnal</h2>
+<div class="card" id="j-rev" hidden><h3>Revizitează</h3><div id="j-revbody"></div></div>
+<div class="card"><h3 id="j-formh">Notă nouă</h3>
+<label for="j-title">Titlu</label><input type="text" id="j-title" maxlength="120">
+<label for="j-text">Text (cu #etichete, de ex. #vis)</label><textarea id="j-text"></textarea>
+<label for="j-rv">Revizitează după (opțional)</label><input type="date" id="j-rv">
+<div class="row" style="margin-top:8px"><button class="btn pri" id="j-add">Adaugă în jurnal</button><button class="btn" id="j-cancel" hidden>Renunță la editare</button></div></div>
+<div class="card"><h3>Ultimele 12 săptămâni</h3><div id="j-heat" role="group" aria-label="Calendar al ultimelor 12 săptămâni; apasă o zi pentru a filtra"></div><p class="small mut" id="j-heatnote"></p></div>
+<div class="card"><h3>Pe scurt</h3><div id="j-ins" class="small"></div></div>
+<div class="card"><div class="row"><input type="text" id="j-search" placeholder="Caută în jurnal…" aria-label="Caută" style="flex:1 1 180px"><button class="btn" id="j-sort" aria-label="Schimbă ordinea"></button></div>
+<div class="row" id="j-chips" style="margin-top:8px" role="group" aria-label="Filtre după tip"></div>
+<div class="row" id="j-tags" style="margin-top:4px" role="group" aria-label="Filtre după etichete"></div>
+<div class="row" id="j-dayf" hidden style="margin-top:4px"></div></div>
+<div id="j-list" aria-live="polite"></div>
+<div class="card"><h3>Export și import</h3>
+<div class="row"><button class="btn" id="j-exmd">Exportă Markdown (pe luni)</button><button class="btn" id="j-exjs">Exportă JSON (cu imagini)</button><button class="btn" id="j-imp">Importă JSON</button><button class="btn" id="j-paste" type="button">Lipește JSON</button></div>
+<input type="file" id="j-file" accept=".json,application/json" hidden>
+<p class="small mut" id="j-usage" role="status"></p>
+<div class="row"><button class="btn" id="j-oldimg"></button></div></div>
+</section>
+<section class="tab" id="tab-biblioteca" hidden>
+<h2 class="t">📚 Bibliotecă</h2>
+<div class="disc">Etichete: <span class="chip">verificat în librării</span> înseamnă titlu și ISBN văzute în cataloage de librării; <span class="chip">din memorie, de verificat</span> înseamnă că trebuie confirmat înainte de a te baza pe el.</div>
+<div class="card"><div class="row"><input type="text" id="b-q" placeholder="Caută titlu, autor, ISBN, cuvânt cheie…" aria-label="Caută în bibliotecă" style="flex:1 1 200px"><select id="b-cat" aria-label="Categorie" style="flex:1 1 160px"></select></div>
+<div class="row" style="margin-top:8px"><div id="b-prog" style="flex:1 1 200px"></div></div></div>
+<div id="b-body"></div>
+<div class="card"><h3>Adaugă o carte a ta</h3>
+<label for="b-nt">Titlu</label><input type="text" id="b-nt" maxlength="160">
+<label for="b-na">Autor</label><input type="text" id="b-na" maxlength="120">
+<label for="b-nn">Notă</label><input type="text" id="b-nn" maxlength="300">
+<label for="b-ns">Stare</label><select id="b-ns"><option>de citit</option><option>citesc</option><option>citit</option></select>
+<div class="row" style="margin-top:8px"><button class="btn pri" id="b-add">Adaugă pe raft</button></div></div>
+<div class="card"><div class="row"><button class="btn pri" id="b-copy">Copiază bibliografia</button><button class="btn" id="b-exp">Exportă raftul (text)</button></div></div>
+<datalist id="b-dl"></datalist>
+</section>
+<section class="tab" id="tab-despre" hidden>
+<h2 class="t">✦ Despre NATIVITAS</h2>
+<div class="card"><h3>Cum să folosești NATIVITAS în 10 minute</h3>
+<ol class="qs">
+<li><b>Minutul 1–2:</b> deschide bradul și atinge un glob, de la Malkuth în sus; citește semnificația. <button class="btn" data-go="arbore">Spre Arbore</button></li>
+<li><b>Minutul 3–4:</b> vezi harta vizualizării și, dacă vrei, calculatorul Nodului Nord. <button class="btn" data-go="harta">Spre Hartă</button></li>
+<li><b>Minutul 5–6:</b> așază câteva simboluri în nisip, fără scop. <button class="btn" data-go="nisip">Spre Nisip</button></li>
+<li><b>Minutul 7–8:</b> alege o călătorie scurtă, ghidată. <button class="btn" data-go="calatorie">Spre Călătorie</button></li>
+<li><b>Minutul 9–10:</b> scrie două rânduri în jurnal și pune o etichetă #cuvânt. <button class="btn" data-go="jurnal">Spre Jurnal</button></li>
+<li>Apoi, când vrei: lecturi în <button class="btn" data-go="biblioteca">Bibliotecă</button>.</li></ol></div>
+<div class="card"><h3>Ce este</h3><p>NATIVITAS citește bradul de Crăciun ca pe un Arbore al Vieții: un instrument simbolic și contemplativ, care funcționează complet în browser, fără internet.</p>
+<table id="d-legend"><thead><tr><th>Element</th><th>Semnificație</th></tr></thead><tbody></tbody></table>
+<div class="disc">Această corespondență este o lectură esoterică modernă, sincretică. Nu este doctrină cabalistică tradițională și nici doctrină creștină. Ți-o oferim drept cheie simbolică și contemplativă, nu drept adevăr stabilit.</div></div>
+<div class="card"><h3>Cum se folosește</h3><ul id="d-tabs"></ul></div>
+<div class="card"><h3>Confidențialitate</h3><p>Tot ce scrii rămâne în browserul tău. Nu există conturi și nici urmăritori. Datele stau în localStorage și se pot pierde dacă browserul le șterge, așa că fă din când în când un backup complet.</p></div>
+<div class="card"><h3>Atenție</h3><p>NATIVITAS nu este terapie și nu oferă sfaturi medicale. Dacă treci printr-o suferință puternică, caută un specialist (medic, psiholog, psihoterapeut).</p></div>
+<div class="card"><h3>Versiuni</h3><ul id="d-ver"><li><b>v1.1</b> (13 dec 2026): Jurnal cu panou „Revizitează”, calendar pe 12 săptămâni, etichete #, editare pe loc, fixare, sortare, „Pe scurt”, export Markdown pe luni, JSON cu imagini, import cu previzualizare, eliberare de spațiu; Bibliotecă cu căutare, categorii, progres, cărți proprii, stări, legături la sefirot sau ramuri, cuvinte cheie, export text; Despre cu ghid rapid, versiuni, backup complet și restaurare.</li><li><b>v1.0</b> (13 dec 2026): prima versiune publicată: Arbore, Hartă, Nisip, Călătorie, Jurnal, Bibliotecă.</li></ul></div>
+<div class="card"><h3>Credite și licență</h3><p>Licență Apache-2.0, în spiritul trade-free. Realizat cu Claude pentru Alexio. Contact: <a href="mailto:alexio@trom.tf">alexio@trom.tf</a></p><p class="mut">Versiunea 1.1, 2026-12-13</p></div>
+<div class="card"><h3>Date</h3><div class="row"><button class="btn" id="d-bk">Backup complet</button><button class="btn" id="d-rs">Restaurează backup</button></div><input type="file" id="d-file" accept=".json,application/json" hidden>
+<p class="small mut">Backup-ul conține toate datele NATIVITAS din acest browser (jurnal, nisip, călătorii, raft etc.) într-un singur fișier JSON.</p>
+<div class="row"><button class="btn" id="d-wipe">Șterge toate datele</button></div><p class="small mut">Șterge tot ce începe cu „nat.”: jurnalul, nisipul, călătoriile, viziunile, agenda, raftul, listele de citite și preferințele.</p></div>
+</section>

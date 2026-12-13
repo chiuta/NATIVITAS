@@ -1,0 +1,70 @@
+<section class="tab" id="tab-nisip" hidden>
+<h2 class="t">⏳ Tava de nisip</h2>
+<div class="card">
+<p><b>Sandwork.</b> Construiești o scenă din miniaturi, apoi parcurgi, pe rând, șapte întrebări de reflecție. Răspunsurile rămân ale tale, scrise în jurnal dacă dorești.</p>
+<p><b>Sandplay.</b> Joc liber, în tăcere, în stil Kalff: fără întrebări și fără interpretare acum. Sigilezi scena, iar aplicația îți propune s-o revezi după 7 zile.</p>
+<p><b>Sand art.</b> Tragi cu dra modele în nisip, cu simetrie până la 12 axe. Poți lăsa și o mandală automată să se deseneze singură.</p>
+<div class="disc">Este un instrument de reflecție, nu terapie. Aplicația nu oferă nicio interpretare: sensul scenei îl dai tu, eventual împreună cu un specialist.</div>
+</div>
+<div class="row" id="sd-modes" role="tablist" aria-label="Moduri nisip">
+<button class="btn" role="tab" data-mode="sandwork">Sandwork <small>— lucru ghidat</small></button>
+<button class="btn" role="tab" data-mode="sandplay">Sandplay <small>— joc liber</small></button>
+<button class="btn" role="tab" data-mode="sandart">Sand art <small>— artă în nisip</small></button>
+</div>
+<div class="card">
+<div class="sd-tools" id="sd-tools" role="group" aria-label="Unelte">
+<button class="btn" data-tool="rake" title="Greblează">🌾 Greblează</button>
+<button class="btn" data-tool="smooth" title="Netezește">🧽 Netezește</button>
+<button class="btn" data-tool="dig" title="Sapă">🕳️ Sapă</button>
+<button class="btn" data-tool="mini" title="Miniaturi">🧸 Miniaturi</button>
+<button class="btn" data-tool="erase" title="Șterge piesă">❌ Piesă</button>
+<button class="btn" id="sd-undo" title="Înapoi (Ctrl+Z)" aria-label="Anulează">↶</button>
+<button class="btn" id="sd-redo" title="Din nou (Ctrl+Shift+Z)" aria-label="Refă">↷</button>
+<button class="btn" id="sd-clear">Șterge tot</button>
+</div>
+<div class="sd-set">
+<div><label for="sd-teeth">Dinți dră: <span id="sd-teeth-v">3</span></label><input class="sd-rg" type="range" id="sd-teeth" min="1" max="5" value="3"></div>
+<div><label for="sd-size">Mărime piesă: <span id="sd-size-v">48</span></label><input class="sd-rg" type="range" id="sd-size" min="20" max="120" value="48"></div>
+<div><label for="sd-sym">Simetrie</label><select id="sd-sym"><option>1</option><option>2</option><option>4</option><option>8</option><option>12</option></select></div>
+<div><label><input type="checkbox" id="sd-mirror"> Oglindă</label><label><input type="checkbox" id="sd-sound"> Sunet de nisip</label></div>
+</div>
+<div class="sd-cvw"><canvas id="sd-cv" width="800" height="520" aria-label="Tavă de nisip, imagine interactivă. Se folosește doar cu mouse-ul sau cu degetul: trage pentru a greblă, a netezi sau a săpa, atinge pentru a așeza miniaturi." role="img"></canvas></div>
+<div class="row"><button class="btn" id="sd-lock" type="button">Permite derularea</button><span class="small mut" id="sd-lockn">Desenezi cu degetul; marginile laterale permit derularea paginii.</span></div>
+<div class="row small mut"><span id="sd-timer" hidden></span><span id="sd-selinfo">Nicio piesă selectată</span></div>
+<div class="row" style="margin-top:8px">
+<button class="btn" id="sd-constel" aria-pressed="false">Constelații de familie</button>
+<button class="btn" id="sd-vision" aria-pressed="false">Vision Board</button>
+<button class="btn" id="sd-mandala" data-m="sandart">Mandală automată</button>
+</div>
+<div id="sd-cpanel" class="sd-sub" hidden>
+<p class="small mut">Constelații de familie: așază piese de oameni, alege una și stabilește încotro privește. Poți trasa linii de legătură între piese.</p>
+<div class="row" id="sd-dirs" role="group" aria-label="Direcția privirii"></div>
+<div class="row" style="margin-top:6px"><button class="btn" id="sd-link">Leagă de altă piesă</button><button class="btn" id="sd-unlink">Șterge legăturile piesei</button></div>
+</div>
+<div id="sd-vpanel" class="sd-sub" hidden>
+<p class="small mut">Vision Board: scrie cuvinte sau intenții. Ele vor fi imprimate ca bandă în josul imaginii exportate.</p>
+<div class="sd-vgrid" id="sd-vgrid"></div>
+</div>
+<h3 style="margin:12px 0 4px;color:var(--gold)">Teme</h3>
+<div class="row" id="sd-themes" role="group" aria-label="Teme de scenă"></div>
+<h3 style="margin:12px 0 4px;color:var(--gold)">Miniaturi</h3>
+<div class="row" id="sd-cats" role="tablist" aria-label="Categorii miniaturi"></div>
+<div class="sd-pal" id="sd-pal"></div>
+<div class="row" style="margin-top:6px"><button class="btn" id="sd-center">Pune în centru</button><span class="small mut" id="sd-glyph"></span></div>
+<label for="sd-title">Titlul scenei</label><input type="text" id="sd-title" maxlength="80" placeholder="(opțional)">
+<div class="row" style="margin-top:10px">
+<button class="btn" id="sd-finish" data-m="sandwork">Treci la întrebări</button>
+<button class="btn pri" id="sd-photo">Fotografiază</button>
+<button class="btn" id="sd-png">Exportă PNG</button>
+<button class="btn pri" id="sd-seal">Sigilează în jurnal</button>
+<button class="btn pri" id="sd-seal2" data-m="sandplay">Sigilează scena</button>
+</div>
+<p class="small mut" id="sd-note"></p>
+</div>
+<div class="card" id="sd-q" hidden>
+<h3 id="sd-qn"></h3>
+<p id="sd-qt"></p>
+<textarea id="sd-qa" aria-label="Răspunsul tău"></textarea>
+<div class="row" style="margin-top:8px"><button class="btn" id="sd-qprev">Înapoi</button><button class="btn pri" id="sd-qnext">Următoarea</button></div>
+</div>
+</section>
